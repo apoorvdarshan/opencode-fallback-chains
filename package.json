@@ -1,0 +1,40 @@
+{
+  "name": "opencode-fallback-chains",
+  "version": "0.1.0",
+  "description": "OpenCode V2 plugin that moves a session down a per-provider chain of fallback models when its model hits a limit or is unavailable.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/unit.test.mjs",
+    "test:e2e": "test/e2e.sh"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-v2",
+    "fallback",
+    "models",
+    "retry",
+    "rate-limit"
+  ],
+  "license": "MIT",
+  "author": "Apoorv Darshan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apoorvdarshan/opencode-fallback-chains.git"
+  },
+  "homepage": "https://github.com/apoorvdarshan/opencode-fallback-chains#readme",
+  "bugs": {
+    "url": "https://github.com/apoorvdarshan/opencode-fallback-chains/issues"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.0.0"
+  }
+}
