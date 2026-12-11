@@ -5,10 +5,25 @@
 #
 #   test/e2e.sh     (from the plugin's folder)
 #
-# Needs the opencode CLI and Node.js. Takes about two minutes.
+# Needs Node.js and an opencode CLI: the one OPENCODE_BIN names, else
+# `opencode` on PATH, else the CLI bundled with OpenCode Desktop (Rune) on
+# macOS. Takes about two minutes.
 set -uo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
+
+find_opencode() {
+  if [ -n "${OPENCODE_BIN:-}" ]; then command -v "$OPENCODE_BIN"; return; fi
+  if command -v opencode > /dev/null 2>&1; then command -v opencode; return; fi
+  # OpenCode Desktop (Rune) keeps one folder per version; take the newest.
+  ls -t "$HOME/Library/Application Support/rune-opencode/cli"/*/opencode-cli 2> /dev/null | head -1
+}
+OPENCODE="$(find_opencode)"
+if [ -z "$OPENCODE" ] || [ ! -x "$OPENCODE" ]; then
+  echo "no usable opencode CLI: install one, or set OPENCODE_BIN to its path"; exit 1
+fi
+echo "testing with $("$OPENCODE" --version 2> /dev/null | head -1) ($OPENCODE)"
+
 ROOT="$(mktemp -d -t model-fallback-e2e)"
 PORT="${MOCK_PORT:-48911}"
 CONFIG="$ROOT/config/opencode"
@@ -58,7 +73,7 @@ check() { # name, model, chain, expected switches, expected output ("" = the run
   local output code
   output="$(cd "$ROOT/work" && env XDG_CONFIG_HOME="$ROOT/config" XDG_DATA_HOME="$ROOT/data" \
     XDG_STATE_HOME="$ROOT/state" XDG_CACHE_HOME="$ROOT/cache" MOCK_API_KEY=test \
-    opencode run --standalone --auto --archived -m "mock/$model" "Reply with one word." 2> "$ROOT/stderr")"
+    "$OPENCODE" run --standalone --auto --archived -m "mock/$model" "Reply with one word." 2> "$ROOT/stderr")"
   code=$?
   local switches
   switches="$(grep ' switch ' "$FALLBACK_LOG" | sed -E 's/.* from=mock\/([^ ]+) to=mock\/([^ ]+) .*/\1>\2/; s/#default//g' | paste -sd, -)"

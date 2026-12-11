@@ -115,7 +115,7 @@ npm test            # 17 unit tests, Node.js only
 npm run test:e2e    # 5 end-to-end checks, needs the opencode CLI
 ```
 
-The end-to-end script runs an isolated OpenCode (its own XDG directories and a private server) against a local mock provider. It never reaches a real provider or your OpenCode data. Run both before changing the plugin.
+The end-to-end script runs an isolated OpenCode (its own XDG directories and a private server) against a local mock provider. It never reaches a real provider or your OpenCode data. It uses `opencode` from your `PATH`, or the CLI bundled with OpenCode Desktop (Rune) on macOS when there is none; set `OPENCODE_BIN` to test another build. Run both before changing the plugin.
 
 ## License
 
